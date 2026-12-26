@@ -4,6 +4,44 @@ Extraction de données JSON à partir d'images de factures, avec **Qwen2.5-VL-3B
 
 Tawhida Amyar, 5ᵉ année IA & Data, EMSI Casablanca. D'après l'activité pratique N°7 du Pr. Mohamed YOUSSFI.
 
+## Aperçu
+
+Le modèle reçoit l'image d'une facture et doit produire le JSON correspondant :
+
+![Image d'une facture et JSON attendu](captures/facture_vers_json.png)
+
+## Démarche
+
+```mermaid
+flowchart LR
+    A[300 factures] --> B[Évaluation du<br/>modèle de base]
+    B --> C[Fine-tuning LoRA<br/>120 steps]
+    C --> D[Évaluation après<br/>fine-tuning]
+    D --> E[Test sur 6<br/>factures inédites]
+```
+
+## Dataset
+
+240 factures d'entraînement, 30 de validation et 30 de test, sans facture commune.
+
+![Répartition du nombre d'articles par facture](captures/dataset.png)
+
+Pour tester la généralisation, 6 factures inédites ont été générées, dont 3 avec une autre mise en page :
+
+![Exemples de nouvelles factures, styles A et B](captures/nouvelles_factures.png)
+
+## Résultats
+
+_À venir après l'entraînement complet._
+
+<!-- Après exécution avec RAPIDE = False : enregistrer les graphiques du notebook dans captures/,
+     supprimer la ligne « À venir » et sortir ces deux lignes du commentaire :
+![Courbes d'apprentissage](captures/historique.png)
+![Comparaison avant et après](captures/comparaison.png)
+-->
+
+## Contenu du dépôt
+
 | Fichier | Contenu |
 |---|---|
 | `TP7_fine_tuning_multimodal.ipynb` | Notebook complet : données, évaluation, LoRA, courbes, comparaison, nouvelles factures, distillation |
@@ -11,6 +49,7 @@ Tawhida Amyar, 5ᵉ année IA & Data, EMSI Casablanca. D'après l'activité prat
 | `factures/` | Dataset du cours : 300 factures fictives (240 train, 30 validation, 30 test) |
 | `nouvelles_factures/` | 6 factures inédites et leur vérité terrain |
 | `generer_nouvelles_factures.py` | Script qui les a produites |
+| `captures/` | Images de ce README |
 
 ## Exécuter dans VS Code avec un GPU Colab
 
