@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.env
+
+# Essais et checkpoints : trop lourds ou inutiles
+resultats_essai/
+resultats/checkpoints/
